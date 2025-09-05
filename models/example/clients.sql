@@ -1,0 +1,1 @@
+SELECT * FROM `cloud-project-471008.dataset.olist_table`

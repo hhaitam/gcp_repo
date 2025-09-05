@@ -1,0 +1,42 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: cloud-project-471008   # ID de projet GCP
+    schema: raw_data                 # dataset BigQuery
+    tables:
+      - name: olist_custumer
+      - name: olist_orders
+      - name: olist_products
+      - name: clients
+      - name: commandes
+      - name: produits
+models:
+  - name: stg_clients
+    description: "Staging des clients"
+    columns:
+      - name: customer_id
+        description: "ID unique du client"
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_commandes
+    description: "Staging des commandes"
+    columns:
+      - name: order_id
+        description: "ID unique de la commande"
+        tests:
+          - not_null
+          - unique
+      - name: client_id
+        description: "Référence vers le client"
+
+  - name: stg_produits
+    description: "Staging des produits"
+    columns:
+      - name: product_id
+        description: "ID unique du produit"
+        tests:
+          - not_null
+          - unique
